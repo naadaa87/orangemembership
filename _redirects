@@ -1,0 +1,5 @@
+# 예전 시안 페이지를 현재 페이지로 연결
+/membership  /benefits  301
+/biz         /tiers     301
+/lounge      /community 301
+/privacy     /terms     301
