@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>가입 신청 — 오렌지 멤버십 관리자</title>
+<meta name="robots" content="noindex, nofollow, noarchive">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#1C2A4F">
+<link rel="icon" href="assets/img/favicon.png" type="image/png">
+<link rel="stylesheet" href="assets/css/style.css">
+<link rel="stylesheet" href="assets/css/admin.css">
+</head>
+<body class="admin">
+
+<div id="app"></div>
+
+<div id="shell" hidden>
+  <div id="chrome"></div>
+  <main class="amain">
+    <div class="ahead">
+      <div>
+        <h1>가입 신청</h1>
+        <p id="appsSub">홈페이지에서 들어온 회원 가입 신청입니다.</p>
+      </div>
+      <div style="display:flex; gap:9px">
+        <button class="abtn abtn-sm" id="btnCsv" type="button">CSV 내려받기</button>
+        <button class="abtn abtn-sm" id="btnReload" type="button">새로고침</button>
+      </div>
+    </div>
+
+    <div id="notice"></div>
+
+    <div class="kpis" id="appStats"></div>
+
+    <div class="box">
+      <div class="atools">
+        <input type="search" id="q" placeholder="이름 · 연락처 · 신청번호 검색" autocomplete="off">
+        <select id="fStatus">
+          <option value="">상태 전체</option>
+          <option value="pending">접수</option>
+          <option value="contacted">연락완료</option>
+          <option value="paid">결제확인</option>
+          <option value="active">가입완료</option>
+          <option value="hold">보류</option>
+          <option value="cancelled">취소</option>
+          <option value="spam">스팸</option>
+        </select>
+        <select id="fType">
+          <option value="">형태 전체</option>
+          <option value="personal">개인</option>
+          <option value="business">사업자</option>
+        </select>
+        <select id="fRegion"><option value="">지역 전체</option></select>
+        <select id="fSort">
+          <option value="created_at.desc">최신순</option>
+          <option value="created_at.asc">오래된순</option>
+          <option value="updated_at.desc">최근 변경순</option>
+        </select>
+      </div>
+
+      <div class="atable-wrap">
+        <table class="atable">
+          <thead><tr>
+            <th>신청번호</th><th>이름</th><th>연락처</th><th>형태</th>
+            <th>지역</th><th>관심</th><th>상태</th><th>접수</th><th></th>
+          </tr></thead>
+          <tbody id="rows"></tbody>
+        </table>
+      </div>
+      <div class="aempty" id="empty" hidden>조건에 맞는 신청이 없습니다.</div>
+
+      <div class="apager">
+        <button id="prev" type="button">이전</button>
+        <span id="pageInfo">—</span>
+        <button id="next" type="button">다음</button>
+      </div>
+      <div class="amsg" id="listMsg" role="status" aria-live="polite" style="padding:0 20px 16px"></div>
+    </div>
+
+  </main>
+</div>
+
+<script src="assets/js/config.js"></script>
+<script src="assets/js/admin-core.js"></script>
+<script src="assets/js/admin-apps.js"></script>
+</body>
+</html>

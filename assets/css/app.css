@@ -1,0 +1,349 @@
+/* ═══════════════════════════════════════════════════════════
+   HMK 오렌지 멤버십 — 가입 신청 · 신청 조회 화면
+   style.css 를 먼저 읽은 뒤 이 파일을 읽습니다.
+   ═══════════════════════════════════════════════════════════ */
+
+/* ── 상단 ──────────────────────────────────────────────── */
+.hero--slim { padding: 56px 0 44px; }
+@media (max-width: 760px) { .hero--slim { padding: 36px 0 30px; } }
+
+.facts {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  margin-top: 34px;
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+}
+.facts > div { padding: 16px 18px 16px 0; border-right: 1px solid var(--line-2); }
+.facts > div:last-child { border-right: 0; }
+.facts dt { font-size: 13.5px; color: var(--mute); }
+.facts dd {
+  margin: 4px 0 0;
+  font-family: var(--mono);
+  font-size: 23px;
+  font-weight: 600;
+  color: var(--navy);
+  letter-spacing: -.03em;
+  white-space: nowrap;
+}
+.facts dd em { font-style: normal; font-size: .6em; margin-left: 2px; }
+@media (max-width: 760px) {
+  .facts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .facts > div:nth-child(2n) { border-right: 0; padding-right: 0; }
+  .facts > div:nth-child(-n+2) { border-bottom: 1px solid var(--line-2); }
+  .facts dd { font-size: 20px; }
+}
+
+/* ── 진행 표시 ─────────────────────────────────────────── */
+.stepper {
+  display: flex;
+  gap: 8px;
+  list-style: none;
+  margin: 0 0 26px;
+  padding: 0;
+  counter-reset: none;
+}
+.stepper li {
+  flex: 1 1 0;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 14px;
+  border: 1.5px solid var(--line);
+  border-radius: var(--radius-sm);
+  background: #fff;
+  font-size: 14.5px;
+  color: var(--mute);
+  transition: border-color .18s, color .18s, background .18s;
+}
+.stepper li b {
+  flex: 0 0 auto;
+  width: 24px; height: 24px;
+  display: grid; place-items: center;
+  border-radius: 50%;
+  background: var(--line-2);
+  color: var(--mute);
+  font-family: var(--mono);
+  font-size: 13px;
+  font-weight: 700;
+  transition: background .18s, color .18s;
+}
+.stepper li.on { border-color: var(--o); background: var(--o-50); color: var(--o-d); font-weight: 600; }
+.stepper li.on b { background: var(--o); color: #fff; }
+.stepper li.ok { border-color: var(--line); color: var(--body); }
+.stepper li.ok b { background: var(--navy); color: #fff; }
+@media (max-width: 640px) {
+  .stepper li span { display: none; }
+  .stepper li { justify-content: center; padding: 10px; }
+}
+
+/* ── 단계 ──────────────────────────────────────────────── */
+.signup .fstep { display: none; border: 0; padding: 0; margin: 0; }
+.signup .fstep.on { display: block; }
+.signup legend { padding: 0; margin-bottom: 8px; }
+.fstep-lead { margin-bottom: 26px; color: var(--body); }
+
+.fstep-nav {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 30px;
+  padding-top: 24px;
+  border-top: 1px solid var(--line-2);
+}
+.fstep-nav .btn { min-width: 130px; }
+@media (max-width: 520px) {
+  .fstep-nav .btn { flex: 1 1 0; min-width: 0; }
+}
+
+/* ── 가입 형태 선택 ────────────────────────────────────── */
+.picks { display: grid; gap: 12px; margin-bottom: 28px; }
+.pick { display: block; cursor: pointer; }
+.pick input { position: absolute; opacity: 0; width: 0; height: 0; }
+.pick-in {
+  display: block;
+  padding: 18px 20px;
+  border: 1.5px solid var(--line);
+  border-radius: var(--radius);
+  background: #fff;
+  transition: border-color .16s, background .16s, box-shadow .16s;
+}
+.pick-in b { display: block; font-size: 16.5px; color: var(--ink); letter-spacing: -.02em; }
+.pick-in small { display: block; margin-top: 4px; font-size: 14px; color: var(--mute); }
+.pick-in em {
+  display: block;
+  margin-top: 10px;
+  padding-top: 10px;
+  border-top: 1px dashed var(--line);
+  font-style: normal;
+  font-size: 13.5px;
+  color: var(--body);
+}
+.pick-in .tag {
+  display: inline-block;
+  margin-left: 6px;
+  padding: 2px 8px;
+  border-radius: 6px;
+  background: var(--o-50);
+  color: var(--o-d);
+  font-style: normal;
+  font-size: 11.5px;
+  font-weight: 700;
+  vertical-align: 2px;
+}
+.pick input:checked + .pick-in {
+  border-color: var(--o);
+  background: var(--o-50);
+  box-shadow: 0 0 0 3px rgba(231, 109, 39, .12);
+}
+.pick input:focus-visible + .pick-in { outline: 2px solid var(--o); outline-offset: 2px; }
+
+/* ── 확인 화면 ─────────────────────────────────────────── */
+.review {
+  margin: 0 0 4px;
+  border: 1.5px solid var(--line);
+  border-radius: var(--radius);
+  overflow: hidden;
+  background: #fff;
+}
+.review > div {
+  display: grid;
+  grid-template-columns: 136px 1fr;
+  gap: 14px;
+  padding: 14px 20px;
+  border-bottom: 1px solid var(--line-2);
+}
+.review > div:last-child { border-bottom: 0; }
+.review dt { font-size: 14px; color: var(--mute); }
+.review dd { margin: 0; font-size: 15px; color: var(--ink); font-weight: 600; word-break: break-word; }
+.review dd.none { color: var(--mute); font-weight: 400; }
+@media (max-width: 520px) {
+  .review > div { grid-template-columns: 1fr; gap: 3px; padding: 13px 16px; }
+}
+
+/* ── 접수 완료 ─────────────────────────────────────────── */
+.done { text-align: center; padding: 20px 0 10px; }
+.done-ic {
+  width: 62px; height: 62px;
+  margin: 0 auto 22px;
+  display: grid; place-items: center;
+  border-radius: 50%;
+  background: var(--o);
+  color: #fff;
+  font-size: 30px;
+  line-height: 1;
+}
+.appno {
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  margin: 26px 0 8px;
+  padding: 16px 20px;
+  border: 1.5px dashed var(--o);
+  border-radius: var(--radius);
+  background: var(--o-50);
+}
+.appno .k { font-size: 13.5px; color: var(--o-d); font-weight: 600; }
+.appno b {
+  font-family: var(--mono);
+  font-size: 26px;
+  font-weight: 700;
+  color: var(--navy);
+  letter-spacing: .04em;
+}
+@media (max-width: 480px) {
+  .appno { flex-direction: column; gap: 10px; width: 100%; }
+  .appno b { font-size: 23px; }
+}
+
+.after {
+  counter-reset: a;
+  list-style: none;
+  max-width: 420px;
+  margin: 30px auto 0;
+  padding: 0;
+  text-align: left;
+}
+.after li {
+  counter-increment: a;
+  position: relative;
+  padding: 0 0 20px 40px;
+}
+.after li::before {
+  content: counter(a);
+  position: absolute;
+  left: 0; top: 0;
+  width: 26px; height: 26px;
+  display: grid; place-items: center;
+  border-radius: 50%;
+  background: var(--line-2);
+  color: var(--mute);
+  font-family: var(--mono);
+  font-size: 13px;
+  font-weight: 700;
+}
+.after li::after {
+  content: "";
+  position: absolute;
+  left: 13px; top: 30px; bottom: 6px;
+  width: 1px;
+  background: var(--line);
+}
+.after li:last-child { padding-bottom: 0; }
+.after li:last-child::after { display: none; }
+.after li:first-child::before { background: var(--o); color: #fff; }
+.after li b { display: block; font-size: 15.5px; color: var(--ink); }
+.after li span { display: block; margin-top: 2px; font-size: 14px; color: var(--mute); }
+
+/* ── 조회 결과 ─────────────────────────────────────────── */
+.result {
+  margin-top: 30px;
+  border: 1.5px solid var(--line);
+  border-radius: var(--radius-lg);
+  background: #fff;
+  overflow: hidden;
+  box-shadow: var(--shadow);
+}
+.result-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 22px 26px;
+  background: var(--bg-warm);
+  border-bottom: 1px solid var(--line);
+}
+.result-top .k { display: block; font-size: 13px; color: var(--mute); }
+.result-top b {
+  display: block;
+  margin-top: 3px;
+  font-family: var(--mono);
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--navy);
+  letter-spacing: .04em;
+}
+.result .st {
+  flex: 0 0 auto;
+  padding: 7px 14px;
+  border-radius: 999px;
+  font-size: 13.5px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+.st-pending   { background: #FEF4EC; color: #C9551A; }
+.st-contacted { background: #EAF3EC; color: #2C6B33; }
+.st-paid      { background: #EEF1F7; color: #2A3B66; }
+.st-active    { background: var(--o); color: #fff; }
+.st-hold      { background: #F3F1EC; color: #7A6A4F; }
+.st-cancelled { background: #FDF3F1; color: #A93B36; }
+
+.result-dl {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  margin: 0;
+  border-bottom: 1px solid var(--line-2);
+}
+.result-dl > div { padding: 16px 26px; border-right: 1px solid var(--line-2); }
+.result-dl > div:nth-child(2n) { border-right: 0; }
+.result-dl > div:nth-child(-n+2) { border-bottom: 1px solid var(--line-2); }
+.result-dl dt { font-size: 13px; color: var(--mute); }
+.result-dl dd { margin: 4px 0 0; font-size: 15.5px; font-weight: 600; color: var(--ink); }
+@media (max-width: 520px) {
+  .result-dl { grid-template-columns: 1fr; }
+  .result-dl > div { border-right: 0; border-bottom: 1px solid var(--line-2); padding: 14px 20px; }
+}
+
+.track { list-style: none; margin: 0; padding: 24px 26px 8px; counter-reset: t; }
+.track li {
+  counter-increment: t;
+  position: relative;
+  padding: 0 0 22px 38px;
+  opacity: .42;
+}
+.track li::before {
+  content: "";
+  position: absolute;
+  left: 0; top: 2px;
+  width: 22px; height: 22px;
+  border-radius: 50%;
+  border: 2px solid var(--line);
+  background: #fff;
+}
+.track li::after {
+  content: "";
+  position: absolute;
+  left: 10px; top: 26px; bottom: 4px;
+  width: 2px;
+  background: var(--line);
+}
+.track li:last-child { padding-bottom: 6px; }
+.track li:last-child::after { display: none; }
+.track li.done { opacity: 1; }
+.track li.done::before { background: var(--o); border-color: var(--o); }
+.track li.done::after { background: var(--o-100); }
+.track li.now { opacity: 1; }
+.track li.now::before {
+  background: var(--o);
+  border-color: var(--o);
+  box-shadow: 0 0 0 4px rgba(231, 109, 39, .16);
+}
+.track li b { display: block; font-size: 15.5px; color: var(--ink); }
+.track li span { display: block; margin-top: 2px; font-size: 14px; color: var(--mute); }
+
+.result-note {
+  margin: 0;
+  padding: 18px 26px 22px;
+  font-size: 14px;
+  color: var(--body);
+  background: var(--bg-warm);
+  border-top: 1px solid var(--line-2);
+}
+.result-note:empty { display: none; }
+
+/* ── 숨김 처리 ─────────────────────────────────────────── */
+.hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+
+@media (prefers-reduced-motion: reduce) {
+  .stepper li, .pick-in { transition: none; }
+}

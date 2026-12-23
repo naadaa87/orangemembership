@@ -1,5 +1,12 @@
 # 예전 시안 페이지를 현재 페이지로 연결
-/membership  /benefits  301
-/biz         /tiers     301
-/lounge      /community 301
-/privacy     /terms     301
+/membership       /benefits   301
+/biz              /tiers      301
+/lounge           /community  301
+/privacy          /terms      301
+
+# 파일 주소로 직접 들어오는 경우도 같이 보냅니다.
+# (내용이 옛날 것이라 그대로 두면 검색엔진이 중복으로 봅니다)
+/membership.html  /benefits   301
+/biz.html         /tiers      301
+/lounge.html      /community  301
+/privacy.html     /terms      301

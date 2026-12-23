@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>KPI 분석 — 오렌지 멤버십 관리자</title>
+<meta name="robots" content="noindex, nofollow, noarchive">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#1C2A4F">
+<link rel="icon" href="assets/img/favicon.png" type="image/png">
+<link rel="stylesheet" href="assets/css/style.css">
+<link rel="stylesheet" href="assets/css/admin.css">
+</head>
+<body class="admin">
+
+<div id="app"></div>
+
+<div id="shell" hidden>
+  <div id="chrome"></div>
+  <main class="amain">
+    <div class="ahead">
+      <div>
+        <h1>KPI 분석</h1>
+        <p id="kpiSub">신청이 어디서 들어오고 어디서 멈추는지 봅니다.</p>
+      </div>
+      <div class="seg" id="range" role="group" aria-label="기간">
+        <button data-d="7">7일</button>
+        <button data-d="30" class="on">30일</button>
+        <button data-d="90">90일</button>
+      </div>
+    </div>
+
+    <div id="notice"></div>
+
+    <div class="kpis" id="kpis"></div>
+
+    <div class="box">
+      <div class="box-h"><h2>방문과 신청<span class="sub">하루 단위</span></h2></div>
+      <div class="box-b"><div id="trend"></div></div>
+    </div>
+
+    <div class="cols">
+      <div class="box">
+        <div class="box-h"><h2>방문에서 가입까지</h2></div>
+        <div class="box-b"><ul class="funnel" id="funnel"></ul></div>
+      </div>
+      <div class="box">
+        <div class="box-h"><h2>처리 속도</h2></div>
+        <div class="box-b"><div id="speed"></div></div>
+      </div>
+    </div>
+
+    <div class="cols">
+      <div class="box">
+        <div class="box-h"><h2>지역</h2><span class="sub">가입 신청 + 사전 알림</span></div>
+        <div class="box-b"><div id="bRegion"></div></div>
+      </div>
+      <div class="box">
+        <div class="box-h"><h2>관심 있는 서비스</h2></div>
+        <div class="box-b"><div id="bInterest"></div></div>
+      </div>
+    </div>
+
+    <div class="cols">
+      <div class="box">
+        <div class="box-h"><h2>신청이 들어온 경로</h2></div>
+        <div class="box-b"><div id="bSource"></div></div>
+      </div>
+      <div class="box">
+        <div class="box-h"><h2>방문이 들어온 경로</h2></div>
+        <div class="box-b"><div id="bVisit"></div></div>
+      </div>
+    </div>
+
+    <div class="cols-3">
+      <div class="box">
+        <div class="box-h"><h2>많이 본 페이지</h2></div>
+        <div class="box-b"><div id="bPage"></div></div>
+      </div>
+      <div class="box">
+        <div class="box-h"><h2>눌린 버튼</h2></div>
+        <div class="box-b"><div id="bCta"></div></div>
+      </div>
+      <div class="box">
+        <div class="box-h"><h2>기기</h2></div>
+        <div class="box-b"><div id="bDevice"></div></div>
+      </div>
+    </div>
+
+    <div class="cols">
+      <div class="box">
+        <div class="box-h"><h2>가입 형태</h2></div>
+        <div class="box-b"><div id="bType"></div></div>
+      </div>
+      <div class="box">
+        <div class="box-h"><h2>결제 희망 수단</h2></div>
+        <div class="box-b"><div id="bPay"></div></div>
+      </div>
+    </div>
+
+    <div class="box">
+      <div class="box-h"><h2>가입 신청 단계별 도달</h2>
+        <span class="sub">어느 단계에서 그만두시는지 봅니다</span></div>
+      <div class="box-b"><div id="bStep"></div></div>
+    </div>
+
+  </main>
+</div>
+
+<script src="assets/js/config.js"></script>
+<script src="assets/js/admin-core.js"></script>
+<script src="assets/js/admin-kpi.js"></script>
+</body>
+</html>

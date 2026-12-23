@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>설정 · 점검 — 오렌지 멤버십 관리자</title>
+<meta name="robots" content="noindex, nofollow, noarchive">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#1C2A4F">
+<link rel="icon" href="assets/img/favicon.png" type="image/png">
+<link rel="stylesheet" href="assets/css/style.css">
+<link rel="stylesheet" href="assets/css/admin.css">
+</head>
+<body class="admin">
+
+<div id="app"></div>
+
+<div id="shell" hidden>
+  <div id="chrome"></div>
+  <main class="amain">
+    <div class="ahead">
+      <div>
+        <h1>설정 · 점검</h1>
+        <p>연결 상태를 확인하고 이번 달 목표를 정합니다.</p>
+      </div>
+    </div>
+
+    <div id="notice"></div>
+
+    <div class="box">
+      <div class="box-h"><h2>연결 점검</h2>
+        <button class="abtn abtn-sm" id="btnCheck" type="button">다시 점검</button></div>
+      <div class="box-b"><ul class="checks" id="checks"></ul></div>
+    </div>
+
+    <div class="box">
+      <div class="box-h"><h2>월별 목표</h2>
+        <span class="sub">대시보드의 달성률 막대에 쓰입니다</span></div>
+      <div class="box-b">
+        <div class="afield" style="max-width:220px">
+          <label for="gYm">대상 월</label>
+          <input type="month" id="gYm">
+        </div>
+        <div class="cols-3">
+          <div class="afield"><label for="gLead">사전 알림 신청 목표</label>
+            <input type="number" id="gLead" min="0" step="10" placeholder="0"></div>
+          <div class="afield"><label for="gApp">가입 신청 목표</label>
+            <input type="number" id="gApp" min="0" step="10" placeholder="0"></div>
+          <div class="afield"><label for="gActive">가입 완료 목표</label>
+            <input type="number" id="gActive" min="0" step="10" placeholder="0"></div>
+        </div>
+        <div class="afield"><label for="gMemo">메모 (선택)</label>
+          <input type="text" id="gMemo" placeholder="예) 1호점 오픈 달"></div>
+        <button class="abtn abtn-p" id="btnGoal" type="button">목표 저장</button>
+        <div class="amsg" id="goalMsg" role="status" aria-live="polite"></div>
+      </div>
+    </div>
+
+    <div class="box">
+      <div class="box-h"><h2>데이터 내려받기</h2>
+        <span class="sub">엑셀에서 바로 열립니다</span></div>
+      <div class="box-b">
+        <div style="display:flex; gap:9px; flex-wrap:wrap">
+          <button class="abtn" id="dlApps" type="button">가입 신청 전체</button>
+          <button class="abtn" id="dlLeads" type="button">사전 알림 전체</button>
+          <button class="abtn" id="dlDaily" type="button">일별 집계 (90일)</button>
+        </div>
+        <div class="amsg" id="dlMsg" role="status" aria-live="polite"></div>
+      </div>
+    </div>
+
+    <div class="box">
+      <div class="box-h"><h2>방문 기록 정리</h2>
+        <span class="sub">집계가 끝난 오래된 기록을 지웁니다</span></div>
+      <div class="box-b">
+        <p style="margin:0 0 16px; font-size:14px; color:var(--body); line-height:1.7">
+          방문 기록에는 이름이나 연락처가 들어 있지 않습니다. 다만 쌓아 둘수록 저장 공간만 차지하므로
+          오래된 기록은 지우시는 편이 좋습니다. 가입 신청과 사전 알림 내역은 지워지지 않습니다.
+        </p>
+        <div class="afield" style="max-width:220px">
+          <label for="keepDays">남겨 둘 기간</label>
+          <select id="keepDays">
+            <option value="180">180일</option>
+            <option value="365">1년</option>
+            <option value="90">90일</option>
+            <option value="30">30일</option>
+          </select>
+        </div>
+        <button class="abtn" id="btnPurge" type="button">그 이전 기록 지우기</button>
+        <div class="amsg" id="purgeMsg" role="status" aria-live="polite"></div>
+      </div>
+    </div>
+
+    <div class="box">
+      <div class="box-h"><h2>관리자 계정</h2></div>
+      <div class="box-b">
+        <p style="margin:0; font-size:14px; color:var(--body); line-height:1.75">
+          계정은 Supabase 대시보드에서 직접 더하거나 지웁니다.<br>
+          <b>Authentication → Users → Add user</b> 에서 이메일과 비밀번호를 넣고
+          <b>Auto Confirm User</b> 를 체크하십시오.<br><br>
+          아무나 관리자 계정을 만들지 못하도록
+          <b>Authentication → Providers → Email → Enable Sign Ups</b> 는 꺼 두십시오.
+        </p>
+      </div>
+    </div>
+
+  </main>
+</div>
+
+<script src="assets/js/config.js"></script>
+<script src="assets/js/admin-core.js"></script>
+<script src="assets/js/admin-settings.js"></script>
+</body>
+</html>

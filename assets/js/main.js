@@ -53,7 +53,9 @@
 
   /* ── 회비 회수 계산기 ──────────────────────── */
   var calc = document.getElementById('calc');
-  if (calc) {
+  /* 예전 시안 페이지에는 #calc 만 있고 입력 칸이 없어 아래가 멈춥니다.
+     입력 칸까지 모두 있을 때만 계산기를 켭니다. */
+  if (calc && document.getElementById('cShop') && document.getElementById('cStore')) {
     var FEE = 39000;
     var WELCOME = 114000;          // 웰컴 패키지 체감 가치
     var DISC = 0.07;               // 회원가 평균 인하율
@@ -126,9 +128,16 @@
       btn.disabled = true;
       btn.textContent = '접수 중…';
 
+      // 유입 경로 — track.js 가 세션에 기억해 둔 값을 함께 보냅니다
+      var e0 = {};
+      try { e0 = JSON.parse(sessionStorage.getItem('hmk_entry') || '{}'); } catch (err) {}
+
       var payload = {
         name: name,
         phone: phone,
+        utm_source: e0.utm_source || null,
+        utm_medium: e0.utm_medium || null,
+        utm_campaign: e0.utm_campaign || null,
         region: form.region.value || null,
         interest: Array.prototype.map.call(
           form.querySelectorAll('input[name=interest]:checked'),

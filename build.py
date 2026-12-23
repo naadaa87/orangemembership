@@ -1,10 +1,39 @@
 # -*- coding: utf-8 -*-
-"""HMK 오렌지 멤버십 홈페이지 생성기"""
-import os, re, datetime
+"""HMK 오렌지 멤버십 홈페이지 생성기
+
+┌───────────────────────────────────────────────────────────────┐
+│  주의 — 이 파일은 지금 HTML 과 내용이 다릅니다.                │
+│                                                               │
+│  2026년 12월 검색 노출 작업과 가입 기능 작업을 하면서          │
+│  HTML 파일을 직접 고쳤습니다. 이 생성기는 그 내용을 모릅니다.  │
+│  그대로 실행하면 아래가 사라집니다.                            │
+│                                                               │
+│    · 구조화 데이터(JSON-LD), 바뀐 제목과 설명                  │
+│    · orangemembership.com 도메인 설정                          │
+│    · 해설 글 링크, RSS 연결                                    │
+│    · 가입 신청 · 신청 조회 페이지로 가는 메뉴와 푸터           │
+│    · 방문 기록 스크립트 연결                                   │
+│                                                               │
+│  내용을 고치실 때는 HTML 파일을 직접 여십시오.                 │
+│  이 생성기를 꼭 쓰셔야 한다면 먼저 전체 내용을 지금 HTML 에    │
+│  맞춰 손본 뒤, 아래 한 줄을 True 로 바꾸고 실행하십시오.       │
+└───────────────────────────────────────────────────────────────┘
+"""
+import os, re, sys, datetime
+
+# 생성기 내용을 현재 HTML 에 맞춰 고친 뒤에만 True 로 바꾸십시오.
+UP_TO_DATE = False
+
+if not UP_TO_DATE:
+    sys.exit(
+        "\n이 생성기는 현재 HTML 보다 옛날 내용을 담고 있어 실행을 멈췄습니다."
+        "\n그대로 돌리면 검색 노출 작업과 가입 기능 연결이 모두 사라집니다."
+        "\n자세한 내용은 이 파일 맨 위 설명을 읽어 주십시오.\n"
+    )
 
 OUT = os.path.dirname(os.path.abspath(__file__))
-SITE = "https://orangemembership.pages.dev"
-TODAY = "2026-08-28"
+SITE = "https://orangemembership.com"
+TODAY = datetime.date.today().isoformat()
 
 NAV = [
     ("benefits.html", "혜택"),
